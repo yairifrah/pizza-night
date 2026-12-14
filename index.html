@@ -123,6 +123,7 @@ footer{background:var(--coal);color:#8f7d71;font-size:14px;padding:0 0 28px;text
       <p class="hint" data-t="nameH"></p>
       <input type="text" id="name" autocomplete="given-name">
     </div>
+    <div class="grp"><h2 data-t="sauceH"></h2><p class="hint" data-t="sauceS"></p><div class="tiles" id="sauces"></div></div>
     <div class="grp"><h2 data-t="topsH"></h2><p class="hint" data-t="topsS"></p><div class="tiles" id="tops"></div></div>
     <div class="grp"><h2 data-t="chH"></h2><p class="hint" data-t="chS"></p><div class="tiles" id="chs"></div></div>
     <div class="grp"><h2><label for="other" data-t="otherL"></label></h2><input type="text" id="other"></div>
@@ -149,16 +150,17 @@ footer{background:var(--coal);color:#8f7d71;font-size:14px;padding:0 0 28px;text
 {
 const SB="https://wqmtgzbejporrsmqrctb.supabase.co/rest/v1/orders",KEY="sb_publishable_glefU5-P2Y1IJzgv_t7nFA_PE874eop";
 const HD={apikey:KEY,"Content-Type":"application/json"};
-const T=[["olives","זיתים","Oliver","#2a2a2a"],["mush","פטריות","Svamp","#c4a385"],["corn","תירס","Majs","#f2c230"],["onion","בצל סגול","Rödlök","#9a3f86"],["pepper","פלפל","Paprika","#2e9c4a"],["cherry","עגבניות שרי","Körsbärstomater","#e0392c"],["basil","בזיליקום טרי","Färsk basilika","#3f8f2f"],["tuna","טונה","Tonfisk","#cfae95"],["egg","ביצה","Ägg","#f6c935"]];
+const T=[["olives","זיתים","Oliver","#2a2a2a"],["mush","פטריות","Svamp","#c4a385"],["corn","תירס","Majs","#f2c230"],["onion","בצל סגול","Rödlök","#9a3f86"],["pepper","פלפל","Paprika","#2e9c4a"],["cherry","עגבניות שרי","Körsbärstomater","#e0392c"],["basil","בזיליקום טרי","Färsk basilika","#3f8f2f"],["tuna","טונה","Tonfisk","#cfae95"],["egg","ביצה","Ägg","#f6c935"],["onionjam","ריבת בצל","Lökmarmelad","#6e2f14"]];
+const SA=[["tomato","רוטב עגבניות","Tomatsås","#c4402b"],["white","רוטב לבן (שמנת)","Vit sås (grädde)","#f1e6cf"]];
 const C=[["mozz","מוצרלה","Mozzarella","#fff4d6"],["parm","פרמזן","Parmesan","#efd98e"],["feta","בולגרית או פטה","Fetaost","#ffffff"]];
-const ALL=[...T,...C];
+const ALL=[...T,...C];const ALLS=[...SA,...ALL];
 const S={
-he:{brand:"ערב פיצה",title:"ערב פיצה בטאבון",lead:"כל אחד מרכיב את הפיצה שלו. בוחרים תוספות, שולחים, וככה נדע בדיוק מה לקנות.",s1:"כותבים שם",s2:"בוחרים תוספות",s3:"שולחים",nameL:"השם שלך",nameH:"כדי שנדע של מי הפיצה.",namePh:"למשל: דנה",topsH:"תוספות",topsS:"בחרו כמה שבא לכם.",chH:"גבינות",chS:"מוצרלה כבר מסומנת. אפשר לשנות.",otherL:"משהו אחר?",otherPh:"תוספת שלא ברשימה, או הערה",save:"שליחת הפיצה",need:"כתבו קודם את השם שלכם",saving:"שולח...",saved:"הפיצה שלך נשמרה. רוצים לשנות? משנים ושולחים שוב.",saveFail:"השליחה לא הצליחה. נסו שוב בעוד רגע.",pz:"הפיצה של",none:"בלי תוספות",more:"עוד",yours:"הפיצה שלך",n0:"עוד לא נבחרו תוספות",n:k=>k===1?"תוספת אחת":`${k} תוספות`,sumH:"מה כולם ביקשו",sumS:"מתעדכן לבד. אם מישהו שלח פעמיים, נספרת השליחה האחרונה שלו.",total:"פיצות עד עכשיו",empty:"עוד אף אחד לא שלח.",load:"הסיכום לא נטען כרגע.",foot:"נתראה ליד הטאבון"},
-sv:{brand:"Pizzakväll",title:"Pizzakväll vid vedugnen",lead:"Alla bygger sin egen pizza. Välj pålägg, skicka, så vet vi exakt vad vi ska handla.",s1:"Skriv ditt namn",s2:"Välj pålägg",s3:"Skicka",nameL:"Ditt namn",nameH:"Så vi vet vems pizza det är.",namePh:"t.ex. Anna",topsH:"Pålägg",topsS:"Välj så många du vill.",chH:"Ostar",chS:"Mozzarella är redan vald. Du kan ändra.",otherL:"Något annat?",otherPh:"Pålägg som saknas, eller en kommentar",save:"Skicka min pizza",need:"Skriv ditt namn först",saving:"Skickar...",saved:"Din pizza är sparad. Vill du ändra? Ändra och skicka igen.",saveFail:"Det gick inte att skicka. Försök igen om en stund.",pz:"Pizza för",none:"Utan pålägg",more:"Övrigt",yours:"Din pizza",n0:"Inga pålägg valda än",n:k=>k===1?"1 pålägg":`${k} pålägg`,sumH:"Vad alla har valt",sumS:"Uppdateras automatiskt. Skickar någon två gånger räknas den senaste.",total:"pizzor hittills",empty:"Ingen har skickat än.",load:"Sammanställningen kunde inte laddas just nu.",foot:"Vi ses vid vedugnen"}};
+he:{brand:"ערב פיצה",title:"ערב פיצה בטאבון",lead:"כל אחד מרכיב את הפיצה שלו. בוחרים תוספות, שולחים, וככה נדע בדיוק מה לקנות.",s1:"כותבים שם",s2:"בוחרים תוספות",s3:"שולחים",nameL:"השם שלך",nameH:"כדי שנדע של מי הפיצה.",namePh:"למשל: דנה",sauceH:"רוטב",sauceS:"בוחרים אחד.",topsH:"תוספות",topsS:"בחרו כמה שבא לכם.",chH:"גבינות",chS:"מוצרלה כבר מסומנת. אפשר לשנות.",otherL:"משהו אחר?",otherPh:"תוספת שלא ברשימה, או הערה",save:"שליחת הפיצה",need:"כתבו קודם את השם שלכם",saving:"שולח...",saved:"הפיצה שלך נשמרה. רוצים לשנות? משנים ושולחים שוב.",saveFail:"השליחה לא הצליחה. נסו שוב בעוד רגע.",pz:"הפיצה של",none:"בלי תוספות",more:"עוד",yours:"הפיצה שלך",n0:"עוד לא נבחרו תוספות",n:k=>k===1?"תוספת אחת":`${k} תוספות`,sumH:"מה כולם ביקשו",sumS:"מתעדכן לבד. אם מישהו שלח פעמיים, נספרת השליחה האחרונה שלו.",total:"פיצות עד עכשיו",empty:"עוד אף אחד לא שלח.",load:"הסיכום לא נטען כרגע.",foot:"נתראה ליד הטאבון"},
+sv:{brand:"Pizzakväll",title:"Pizzakväll vid vedugnen",lead:"Alla bygger sin egen pizza. Välj pålägg, skicka, så vet vi exakt vad vi ska handla.",s1:"Skriv ditt namn",s2:"Välj pålägg",s3:"Skicka",nameL:"Ditt namn",nameH:"Så vi vet vems pizza det är.",namePh:"t.ex. Anna",sauceH:"Sås",sauceS:"Välj en.",topsH:"Pålägg",topsS:"Välj så många du vill.",chH:"Ostar",chS:"Mozzarella är redan vald. Du kan ändra.",otherL:"Något annat?",otherPh:"Pålägg som saknas, eller en kommentar",save:"Skicka min pizza",need:"Skriv ditt namn först",saving:"Skickar...",saved:"Din pizza är sparad. Vill du ändra? Ändra och skicka igen.",saveFail:"Det gick inte att skicka. Försök igen om en stund.",pz:"Pizza för",none:"Utan pålägg",more:"Övrigt",yours:"Din pizza",n0:"Inga pålägg valda än",n:k=>k===1?"1 pålägg":`${k} pålägg`,sumH:"Vad alla har valt",sumS:"Uppdateras automatiskt. Skickar någon två gånger räknas den senaste.",total:"pizzor hittills",empty:"Ingen har skickat än.",load:"Sammanställningen kunde inte laddas just nu.",foot:"Vi ses vid vedugnen"}};
 let L="he";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const nm=id=>{const x=ALL.find(a=>a[0]===id);return x?(L==="sv"?x[2]:x[1]):id};
+const nm=id=>{const x=ALLS.find(a=>a[0]===id);return x?(L==="sv"?x[2]:x[1]):id};
 const CK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function shape(id,x,y,k,s){s=s||1;const c=(ALL.find(a=>a[0]===id)||[])[3];const f=v=>(v*s).toFixed(1);
  switch(id){
@@ -171,24 +173,26 @@ function shape(id,x,y,k,s){s=s||1;const c=(ALL.find(a=>a[0]===id)||[])[3];const 
   case"cherry":return`<circle cx="${x}" cy="${y}" r="${f(6.5)}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${f(3.6)}" fill="#f6a08f"/>`;
   case"mush":return`<path d="M${(x-7*s).toFixed(1)} ${y} a${f(7)} ${f(6)} 0 0 1 ${f(14)} 0z" fill="${c}"/><rect x="${(x-2.2*s).toFixed(1)}" y="${y}" width="${f(4.4)}" height="${f(6)}" rx="${f(1.5)}" fill="#e9d6c2"/>`;
   case"tuna":return`<path d="M${x} ${y} l${f(5)} ${f(-4)} l${f(6)} ${f(2)} l${f(-2)} ${f(6)} l${f(-7)} ${f(1)}z" fill="${c}"/>`;
+  case"onionjam":return`<path d="M${x} ${y} c${f(4)} ${f(-6)} ${f(11)} ${f(-3)} ${f(9)} ${f(3)} c${f(-2)} ${f(6)} ${f(-10)} ${f(5)} ${f(-9)} ${f(-3)}z" fill="${c}" opacity=".92"/>`;
   case"egg":return`<ellipse cx="${x}" cy="${y}" rx="${f(9)}" ry="${f(7.5)}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${f(3.8)}" fill="${c}"/>`;
   default:return`<circle cx="${x}" cy="${y}" r="${f(11)}" fill="${c}" opacity=".95"/>`}}
 
-const DEFS='<defs><radialGradient id="cr" cx="50%" cy="45%" r="55%"><stop offset="70%" stop-color="#e9b56a"/><stop offset="100%" stop-color="#b9772f"/></radialGradient><radialGradient id="sa" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d4492f"/><stop offset="100%" stop-color="#a9311c"/></radialGradient></defs>';
+const DEFS='<defs><radialGradient id="cr" cx="50%" cy="45%" r="55%"><stop offset="70%" stop-color="#e9b56a"/><stop offset="100%" stop-color="#b9772f"/></radialGradient><radialGradient id="sa" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d4492f"/><stop offset="100%" stop-color="#a9311c"/></radialGradient><radialGradient id="sw" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fbf5e8"/><stop offset="100%" stop-color="#e8d9bb"/></radialGradient></defs>';
 const CHAR=[[30,62],[160,48],[178,120],[120,182],[44,150],[96,12],[188,84],[12,104]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${4+i%3}" ry="2.5" fill="#5a2d12" opacity=".55" transform="rotate(${i*40} ${x} ${y})"/>`).join("");
 function pizza(s){
- let h=DEFS+`<circle cx="100" cy="100" r="96" fill="url(#cr)"/>${CHAR}<circle cx="100" cy="100" r="82" fill="url(#sa)"/>`;
+ let h=DEFS+`<circle cx="100" cy="100" r="96" fill="url(#cr)"/>${CHAR}<circle cx="100" cy="100" r="82" fill="url(#${s.sauce==="white"?"sw":"sa"})"/>`;
  s.cheese.forEach((id,ci)=>{for(let k=0;k<10;k++){const a=k*0.66+ci*2.1,r=10+((k*29+ci*41)%60);h+=shape(id,+(100+r*Math.cos(a)).toFixed(1),+(100+r*Math.sin(a)).toFixed(1),k,id==="mozz"?1.15:.85)}});
  s.tops.forEach(id=>{const i=T.findIndex(t=>t[0]===id);for(let k=0;k<7;k++){const a=k*2.39+i*0.83,r=12+((k*37+i*53)%60);h+=shape(id,+(100+r*Math.cos(a)).toFixed(1),+(100+r*Math.sin(a)).toFixed(1),k)}});
  return h}
 const icon=id=>`<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" style="fill:var(--line)"/>${[[19,22],[33,20],[26,35]].map(([x,y],k)=>shape(id,x,y,k,.95)).join("")}</svg>`;
 const tile=(g,id,on)=>`<label class="tile"><input type="checkbox" name="${g}" value="${id}"${on?" checked":""}><span class="ck">${CK}</span>${icon(id)}<span class="nm" data-id="${id}"></span></label>`;
 $("tops").innerHTML=T.map(t=>tile("t",t[0])).join("");
+$("sauces").innerHTML=SA.map(([id,,,c],i)=>`<label class="tile"><input type="radio" name="s" value="${id}"${i===0?" checked":""}><span class="ck">${CK}</span><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="#e2ad66"/><circle cx="27" cy="27" r="19" fill="${c}"/></svg><span class="nm" data-id="${id}"></span></label>`).join("");
 $("chs").innerHTML=C.map((c,i)=>tile("c",c[0],i===0)).join("");
 
 
 const pick=g=>[...document.querySelectorAll(`input[name=${g}]:checked`)].map(i=>i.value);
-const state=()=>({name:$("name").value.trim(),tops:pick("t"),cheese:pick("c"),other:$("other").value.trim()});
+const state=()=>({sauce:(document.querySelector("input[name=s]:checked")||{}).value||"tomato",name:$("name").value.trim(),tops:pick("t"),cheese:pick("c"),other:$("other").value.trim()});
 
 function refresh(){const s=state(),t=S[L];const p=pizza(s);$("pie").innerHTML=p;$("mini").innerHTML=p;
  const n=s.tops.length+s.cheese.length;
@@ -209,25 +213,25 @@ function setLang(l){L=l==="sv"?"sv":"he";const t=S[L];const r=document.documentE
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.l)});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="sv"||h==="he")setLang(h)});
 
-try{const o=JSON.parse(localStorage.getItem("pz")||"null");if(o){$("name").value=o.name||"";$("other").value=o.other||"";document.querySelectorAll("input[type=checkbox]").forEach(i=>i.checked=[...(o.tops||[]),...(o.cheese||[])].includes(i.value))}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem("pz")||"null");if(o){$("name").value=o.name||"";$("other").value=o.other||"";document.querySelectorAll("input[type=checkbox]").forEach(i=>i.checked=[...(o.tops||[]),...(o.cheese||[])].includes(i.value));document.querySelectorAll("input[name=s]").forEach(i=>i.checked=i.value===(o.sauce||"tomato"))}}catch(e){}
 $("f").addEventListener("input",refresh);
 
 let docs=null,busy=false,loadErr=false;
-async function load(){try{const r=await fetch(SB+"?select=name,tops,cheese,other,created_at&order=created_at.asc&limit=500",{headers:{apikey:KEY}});if(!r.ok)throw 0;const rows=await r.json();
+async function load(){try{const r=await fetch(SB+"?select=name,sauce,tops,cheese,other,created_at&order=created_at.asc&limit=500",{headers:{apikey:KEY}});if(!r.ok)throw 0;const rows=await r.json();
  const m=new Map();rows.forEach(d=>m.set(String(d.name).trim().toLowerCase(),d));docs=[...m.values()];loadErr=false}catch(e){loadErr=true}renderSum()}
 function renderSum(){const t=S[L];
  if(!docs){$("total").textContent="";$("counts").innerHTML=loadErr?`<p class="empty">${esc(t.load)}</p>`:"";$("ppl").innerHTML="";return}
- const cnt={};docs.forEach(d=>[...(d.tops||[]),...(d.cheese||[])].forEach(id=>cnt[id]=(cnt[id]||0)+1));
- const rows=ALL.filter(x=>cnt[x[0]]).sort((a,b)=>cnt[b[0]]-cnt[a[0]]);const max=Math.max(1,...Object.values(cnt));
+ const cnt={};docs.forEach(d=>[d.sauce||"tomato",...(d.tops||[]),...(d.cheese||[])].forEach(id=>cnt[id]=(cnt[id]||0)+1));
+ const rows=ALLS.filter(x=>cnt[x[0]]).sort((a,b)=>cnt[b[0]]-cnt[a[0]]);const max=Math.max(1,...Object.values(cnt));
  $("total").textContent=docs.length;
  $("counts").innerHTML=rows.length?rows.map(([id])=>`<div class="row"><span>${esc(nm(id))}</span><div class="bar"><b style="width:${cnt[id]/max*100}%"></b></div><span class="n">${cnt[id]}</span></div>`).join(""):`<p class="empty">${esc(t.empty)}</p>`;
- $("ppl").innerHTML=docs.map(d=>{const s={tops:(d.tops||[]).filter(x=>T.some(y=>y[0]===x)),cheese:(d.cheese||[]).filter(x=>C.some(y=>y[0]===x))};const items=[...s.tops,...s.cheese].map(nm).join(", ")||t.none;
+ $("ppl").innerHTML=docs.map(d=>{const s={sauce:d.sauce||"tomato",tops:(d.tops||[]).filter(x=>T.some(y=>y[0]===x)),cheese:(d.cheese||[]).filter(x=>C.some(y=>y[0]===x))};const items=[s.sauce,...s.tops,...s.cheese].map(nm).join(", ");
   return `<li><svg viewBox="0 0 200 200" aria-hidden="true">${pizza(s)}</svg><div class="t"><strong>${esc(d.name||"?")}</strong><span>${esc(items)}${d.other?` · ${esc(t.more)}: ${esc(d.other)}`:""}</span></div></li>`}).join("");
 }
 async function send(e){e&&e.preventDefault();const t=S[L];const s=state();
  if(!s.name){$("msg").textContent=t.need;$("name").focus();$("name").scrollIntoView({block:"center"});return}
  if(busy)return;busy=true;$("msg").textContent=t.saving;
- try{const r=await fetch(SB,{method:"POST",headers:{...HD,Prefer:"return=minimal"},body:JSON.stringify({name:s.name.slice(0,40),tops:s.tops,cheese:s.cheese,other:s.other.slice(0,200)})});if(!r.ok)throw 0;
+ try{const r=await fetch(SB,{method:"POST",headers:{...HD,Prefer:"return=minimal"},body:JSON.stringify({sauce:s.sauce,name:s.name.slice(0,40),tops:s.tops,cheese:s.cheese,other:s.other.slice(0,200)})});if(!r.ok)throw 0;
   $("msg").textContent=t.saved;load();if(innerWidth<=820)$("msg").scrollIntoView({block:"center"})}
  catch(err){$("msg").textContent=t.saveFail}finally{busy=false}}
 $("f").addEventListener("submit",send);$("save2").addEventListener("click",send);
