@@ -45,6 +45,13 @@ input[type=text]:focus,textarea:focus{border-color:var(--red);background:var(--c
 .tile:hover{transform:translateY(-2px);border-color:#d9b9a4}
 .tile input{position:absolute;opacity:0;width:1px;height:1px}
 .tile svg{width:54px;height:54px}
+.tw{display:flex;flex-direction:column;gap:6px}
+.part{display:none;direction:ltr;gap:3px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px}
+.tw.on .part{display:flex}
+.part button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:500 12px/1.1 Heebo,sans-serif;color:var(--mut);background:none;border:0;border-radius:9px;min-height:44px;padding:4px 2px;cursor:pointer}
+.part button svg{width:18px;height:18px}
+.part button[aria-pressed=true]{background:var(--red);color:#fff}
+.row .sub{display:block;font-size:13px;color:#bba79b;line-height:1.3}
 .tile .ck{position:absolute;top:10px;inset-inline-end:10px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center}
 .tile .ck svg{width:14px;height:14px;opacity:0}
 .tile:has(input:checked){border-color:var(--red);background:light-dark(#fff1ec,#2b1a15);box-shadow:0 0 0 1px var(--red)}
@@ -156,49 +163,78 @@ const SA=[["tomato","רוטב עגבניות","Tomatsås","#c4402b"],["white","�
 const C=[["mozz","מוצרלה","Mozzarella","#fff4d6"],["parm","פרמזן","Parmesan","#efd98e"],["feta","בולגרית או פטה","Fetaost","#ffffff"],["goat","גבינת עזים","Getost","#f4efe2"]];
 const ALL=[...T,...C];const ALLS=[...SA,...ALL];
 const S={
-he:{brand:"ערב פיצה",title:"ערב פיצה בטאבון",lead:"כל אחד מרכיב את הפיצה שלו. בוחרים תוספות, שולחים, וככה נדע בדיוק מה לקנות.",s1:"כותבים שם",s2:"בוחרים תוספות",s3:"שולחים",nameL:"השם שלך",nameH:"כדי שנדע של מי הפיצה.",namePh:"למשל: דנה",sauceH:"רוטב",sauceS:"בוחרים אחד.",topsH:"תוספות",topsS:"בחרו כמה שבא לכם.",chH:"גבינות",chS:"מוצרלה כבר מסומנת. אפשר לשנות.",otherL:"תוספת שלא ברשימה?",otherPh:"כתבו כאן מה עוד תרצו על הפיצה",exH:"בקשות מחוץ לרשימה",save:"שליחת הפיצה",need:"כתבו קודם את השם שלכם",saving:"שולח...",saved:"הפיצה שלך נשמרה. רוצים לשנות? משנים ושולחים שוב.",saveFail:"השליחה לא הצליחה. נסו שוב בעוד רגע.",pz:"הפיצה של",none:"בלי תוספות",more:"עוד",yours:"הפיצה שלך",n0:"עוד לא נבחרו תוספות",n:k=>k===1?"תוספת אחת":`${k} תוספות`,sumH:"מה כולם ביקשו",sumS:"מתעדכן לבד. אם מישהו שלח פעמיים, נספרת השליחה האחרונה שלו.",total:"פיצות עד עכשיו",empty:"עוד אף אחד לא שלח.",load:"הסיכום לא נטען כרגע.",foot:"נתראה ליד הטאבון"},
-sv:{brand:"Pizzakväll",title:"Pizzakväll vid vedugnen",lead:"Alla bygger sin egen pizza. Välj pålägg, skicka, så vet vi exakt vad vi ska handla.",s1:"Skriv ditt namn",s2:"Välj pålägg",s3:"Skicka",nameL:"Ditt namn",nameH:"Så vi vet vems pizza det är.",namePh:"t.ex. Anna",sauceH:"Sås",sauceS:"Välj en.",topsH:"Pålägg",topsS:"Välj så många du vill.",chH:"Ostar",chS:"Mozzarella är redan vald. Du kan ändra.",otherL:"Pålägg som inte finns i listan?",otherPh:"Skriv här vad mer du vill ha på pizzan",exH:"Önskemål utanför listan",save:"Skicka min pizza",need:"Skriv ditt namn först",saving:"Skickar...",saved:"Din pizza är sparad. Vill du ändra? Ändra och skicka igen.",saveFail:"Det gick inte att skicka. Försök igen om en stund.",pz:"Pizza för",none:"Utan pålägg",more:"Övrigt",yours:"Din pizza",n0:"Inga pålägg valda än",n:k=>k===1?"1 pålägg":`${k} pålägg`,sumH:"Vad alla har valt",sumS:"Uppdateras automatiskt. Skickar någon två gånger räknas den senaste.",total:"pizzor hittills",empty:"Ingen har skickat än.",load:"Sammanställningen kunde inte laddas just nu.",foot:"Vi ses vid vedugnen"}};
+he:{brand:"ערב פיצה",title:"ערב פיצה בטאבון",lead:"כל אחד מרכיב את הפיצה שלו. בוחרים תוספות, שולחים, וככה נדע בדיוק מה לקנות.",s1:"כותבים שם",s2:"בוחרים תוספות",s3:"שולחים",nameL:"השם שלך",nameH:"כדי שנדע של מי הפיצה.",namePh:"למשל: דנה",sauceH:"רוטב",sauceS:"בוחרים אחד.",topsH:"תוספות",topsS:"בחרו כמה שבא לכם. אחרי שבוחרים תוספת, אפשר לשים אותה על כל הפיצה או רק על חצי.",pL:"שמאל",pA:"הכל",pR:"ימין",pLa:"על חצי שמאל",pAa:"על כל הפיצה",pRa:"על חצי ימין",hL:"חצי שמאל",hR:"חצי ימין",wN:"שלמה",hN:"חצי",chH:"גבינות",chS:"מוצרלה כבר מסומנת. אפשר לשנות, וגם כאן אפשר לבחור חצי.",otherL:"תוספת שלא ברשימה?",otherPh:"כתבו כאן מה עוד תרצו על הפיצה",exH:"בקשות מחוץ לרשימה",save:"שליחת הפיצה",need:"כתבו קודם את השם שלכם",saving:"שולח...",saved:"הפיצה שלך נשמרה. רוצים לשנות? משנים ושולחים שוב.",saveFail:"השליחה לא הצליחה. נסו שוב בעוד רגע.",pz:"הפיצה של",none:"בלי תוספות",more:"עוד",yours:"הפיצה שלך",n0:"עוד לא נבחרו תוספות",n:k=>k===1?"תוספת אחת":`${k} תוספות`,sumH:"מה כולם ביקשו",sumS:"מתעדכן לבד. אם מישהו שלח פעמיים, נספרת השליחה האחרונה שלו. תוספת על חצי נספרת כחצי פיצה.",total:"פיצות עד עכשיו",empty:"עוד אף אחד לא שלח.",load:"הסיכום לא נטען כרגע.",foot:"נתראה ליד הטאבון"},
+sv:{brand:"Pizzakväll",title:"Pizzakväll vid vedugnen",lead:"Alla bygger sin egen pizza. Välj pålägg, skicka, så vet vi exakt vad vi ska handla.",s1:"Skriv ditt namn",s2:"Välj pålägg",s3:"Skicka",nameL:"Ditt namn",nameH:"Så vi vet vems pizza det är.",namePh:"t.ex. Anna",sauceH:"Sås",sauceS:"Välj en.",topsH:"Pålägg",topsS:"Välj så många du vill. När du valt ett pålägg kan det ligga på hela pizzan eller bara på ena halvan.",pL:"Vänster",pA:"Hela",pR:"Höger",pLa:"På vänstra halvan",pAa:"På hela pizzan",pRa:"På högra halvan",hL:"vänster halva",hR:"höger halva",wN:"hel",hN:"halv",chH:"Ostar",chS:"Mozzarella är redan vald. Du kan ändra, och även här välja en halva.",otherL:"Pålägg som inte finns i listan?",otherPh:"Skriv här vad mer du vill ha på pizzan",exH:"Önskemål utanför listan",save:"Skicka min pizza",need:"Skriv ditt namn först",saving:"Skickar...",saved:"Din pizza är sparad. Vill du ändra? Ändra och skicka igen.",saveFail:"Det gick inte att skicka. Försök igen om en stund.",pz:"Pizza för",none:"Utan pålägg",more:"Övrigt",yours:"Din pizza",n0:"Inga pålägg valda än",n:k=>k===1?"1 pålägg":`${k} pålägg`,sumH:"Vad alla har valt",sumS:"Uppdateras automatiskt. Skickar någon två gånger räknas den senaste. Pålägg på en halva räknas som en halv pizza.",total:"pizzor hittills",empty:"Ingen har skickat än.",load:"Sammanställningen kunde inte laddas just nu.",foot:"Vi ses vid vedugnen"}};
 let L="he";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nm=id=>{const x=ALLS.find(a=>a[0]===id);return x?(L==="sv"?x[2]:x[1]):id};
 const CK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function shape(id,x,y,k,s){s=s||1;const c=(ALL.find(a=>a[0]===id)||[])[3];const f=v=>(v*s).toFixed(1);
- switch(id){
-  case"olives":return`<circle cx="${x}" cy="${y}" r="${f(5)}" fill="none" stroke="${c}" stroke-width="${f(3.2)}"/>`;
-  case"basil":return`<ellipse cx="${x}" cy="${y}" rx="${f(8)}" ry="${f(4.2)}" fill="${c}" transform="rotate(${k*53} ${x} ${y})"/><path d="M${(x-7*s).toFixed(1)} ${y} h${f(14)}" stroke="#2c6b20" stroke-width="${f(.8)}" transform="rotate(${k*53} ${x} ${y})"/>`;
-  case"pep":return`<circle cx="${x}" cy="${y}" r="${f(9)}" fill="${c}"/><circle cx="${(x-3*s).toFixed(1)}" cy="${(y-2*s).toFixed(1)}" r="${f(1.6)}" fill="#e7b9a6"/><circle cx="${(x+3*s).toFixed(1)}" cy="${(y+3*s).toFixed(1)}" r="${f(1.3)}" fill="#e7b9a6"/>`;
-  case"corn":return`<circle cx="${x}" cy="${y}" r="${f(3.4)}" fill="${c}"/><circle cx="${(x+6*s).toFixed(1)}" cy="${(y+3*s).toFixed(1)}" r="${f(3.4)}" fill="${c}"/><circle cx="${(x+1*s).toFixed(1)}" cy="${(y+7*s).toFixed(1)}" r="${f(3.4)}" fill="${c}"/>`;
-  case"onion":return`<path d="M${x} ${y} q${f(7)} ${f(-9)} ${f(14)} 0" fill="none" stroke="${c}" stroke-width="${f(3)}" stroke-linecap="round" transform="rotate(${k*41} ${x} ${y})"/>`;
-  case"pepper":return`<path d="M${x} ${y} q${f(6)} ${f(-7)} ${f(13)} ${f(-1)}" fill="none" stroke="${c}" stroke-width="${f(4)}" stroke-linecap="round" transform="rotate(${k*67} ${x} ${y})"/>`;
-  case"cherry":return`<circle cx="${x}" cy="${y}" r="${f(6.5)}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${f(3.6)}" fill="#f6a08f"/>`;
-  case"mush":return`<path d="M${(x-7*s).toFixed(1)} ${y} a${f(7)} ${f(6)} 0 0 1 ${f(14)} 0z" fill="${c}"/><rect x="${(x-2.2*s).toFixed(1)}" y="${y}" width="${f(4.4)}" height="${f(6)}" rx="${f(1.5)}" fill="#e9d6c2"/>`;
-  case"tuna":return`<path d="M${x} ${y} l${f(5)} ${f(-4)} l${f(6)} ${f(2)} l${f(-2)} ${f(6)} l${f(-7)} ${f(1)}z" fill="${c}"/>`;
-  case"onionjam":return`<path d="M${x} ${y} c${f(4)} ${f(-6)} ${f(11)} ${f(-3)} ${f(9)} ${f(3)} c${f(-2)} ${f(6)} ${f(-10)} ${f(5)} ${f(-9)} ${f(-3)}z" fill="${c}" opacity=".92"/>`;
-  case"garlic":return`<ellipse cx="${x}" cy="${y}" rx="${f(4.2)}" ry="${f(6)}" fill="${c}" stroke="#b8893a" stroke-width="${f(.8)}" transform="rotate(${k*37} ${x} ${y})"/><ellipse cx="${(x+6*s).toFixed(1)}" cy="${(y+2*s).toFixed(1)}" rx="${f(3.6)}" ry="${f(5.2)}" fill="${c}" stroke="#b8893a" stroke-width="${f(.8)}" transform="rotate(${k*37+30} ${(x+6*s).toFixed(1)} ${(y+2*s).toFixed(1)})"/>`;
-  case"sweetpot":return`<rect x="${(x-4.5*s).toFixed(1)}" y="${(y-4.5*s).toFixed(1)}" width="${f(9)}" height="${f(9)}" rx="${f(2)}" fill="${c}" stroke="#b5521a" stroke-width="${f(.8)}" transform="rotate(${k*29} ${x} ${y})"/>`;
-  case"jalapeno":return`<circle cx="${x}" cy="${y}" r="${f(5.5)}" fill="none" stroke="${c}" stroke-width="${f(2.6)}"/><circle cx="${x}" cy="${y}" r="${f(3)}" fill="#cfe3a6"/><circle cx="${(x-1*s).toFixed(1)}" cy="${y}" r="${f(.8)}" fill="#fff8d8"/><circle cx="${(x+1.3*s).toFixed(1)}" cy="${(y+.6*s).toFixed(1)}" r="${f(.8)}" fill="#fff8d8"/>`;
-  case"egg":return`<ellipse cx="${x}" cy="${y}" rx="${f(9)}" ry="${f(7.5)}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${f(3.8)}" fill="${c}"/>`;
-  default:return`<circle cx="${x}" cy="${y}" r="${f(11)}" fill="${c}" opacity=".95"/>`}}
-
-const DEFS='<defs><radialGradient id="cr" cx="50%" cy="45%" r="55%"><stop offset="70%" stop-color="#e9b56a"/><stop offset="100%" stop-color="#b9772f"/></radialGradient><radialGradient id="sa" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d4492f"/><stop offset="100%" stop-color="#a9311c"/></radialGradient><radialGradient id="sw" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fbf5e8"/><stop offset="100%" stop-color="#e8d9bb"/></radialGradient></defs>';
-const CHAR=[[30,62],[160,48],[178,120],[120,182],[44,150],[96,12],[188,84],[12,104]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${4+i%3}" ry="2.5" fill="#5a2d12" opacity=".55" transform="rotate(${i*40} ${x} ${y})"/>`).join("");
-function pizza(s){
- let h=DEFS+`<circle cx="100" cy="100" r="96" fill="url(#cr)"/>${CHAR}<circle cx="100" cy="100" r="82" fill="url(#${s.sauce==="white"?"sw":"sa"})"/>`;
- s.cheese.forEach((id,ci)=>{for(let k=0;k<10;k++){const a=k*0.66+ci*2.1,r=10+((k*29+ci*41)%60);h+=shape(id,+(100+r*Math.cos(a)).toFixed(1),+(100+r*Math.sin(a)).toFixed(1),k,id==="mozz"?1.15:.85)}});
- s.tops.forEach(id=>{const i=T.findIndex(t=>t[0]===id);for(let k=0;k<7;k++){const a=k*2.39+i*0.83,r=12+((k*37+i*53)%60);h+=shape(id,+(100+r*Math.cos(a)).toFixed(1),+(100+r*Math.sin(a)).toFixed(1),k)}});
- return h}
-const icon=id=>`<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" style="fill:var(--line)"/>${[[19,22],[33,20],[26,35]].map(([x,y],k)=>shape(id,x,y,k,.95)).join("")}</svg>`;
-const tile=(g,id,on)=>`<label class="tile"><input type="checkbox" name="${g}" value="${id}"${on?" checked":""}><span class="ck">${CK}</span>${icon(id)}<span class="nm" data-id="${id}"></span></label>`;
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hs=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const F=v=>Math.round(v*10)/10;
+function blob(x,y,r,j,n,R){const p=[];for(let i=0;i<n;i++){const a=i/n*6.2832,q=r*(1-j+2*j*R());p.push([x+q*Math.cos(a),y+q*Math.sin(a)])}
+ const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];const s=m(p[n-1],p[0]);let d=`M${F(s[0])} ${F(s[1])}`;
+ for(let i=0;i<n;i++){const a=p[i],e=m(a,p[(i+1)%n]);d+=`Q${F(a[0])} ${F(a[1])} ${F(e[0])} ${F(e[1])}`}return d+"Z"}
+const G={
+ olives:`<ellipse rx="5.4" ry="4.9" fill="none" stroke="#1d1b19" stroke-width="3.4"/><path d="M-3.6 -2.4A4.3 4 0 0 1 .6 -4" fill="none" stroke="#7d7771" stroke-width="1" stroke-linecap="round"/>`,
+ mush:`<path d="M-8 1C-8 -7 8 -7 8 1C5.5 2 3.6 1.6 2.6 2.2L2.8 7C1 8.2 -1 8.2 -2.8 7L-2.6 2.2C-3.6 1.6 -5.5 2 -8 1Z" fill="#d2b896" stroke="#8a6a4c" stroke-width=".8"/><path d="M-6 -.2C-3 -4 3 -4 6 -.2M-4 .6C-2 -2 2 -2 4 .6" fill="none" stroke="#9e7d5d" stroke-width=".6"/>`,
+ corn:`<g fill="#f3c63a" stroke="#cf9a14" stroke-width=".6"><rect x="-5" y="-3.6" width="4.2" height="4.6" rx="1.6"/><rect x=".6" y="-4.2" width="4.2" height="4.6" rx="1.6"/><rect x="-2.2" y="1.4" width="4.2" height="4.6" rx="1.6"/></g><circle cx="-3.6" cy="-2.4" r=".7" fill="#fff3b8"/>`,
+ onion:`<path d="M-8.5 2.5A9 9 0 0 1 8.5 2.5" stroke="#8e3a7c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-5.6 3A6 6 0 0 1 5.6 3" stroke="#dcb9d2" stroke-width="1.4" fill="none" stroke-linecap="round"/>`,
+ pepper:`<path d="M-9 1Q0 -6 9 1" stroke="#2f8c3c" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M-6.5 -.4Q0 -4.4 6.5 -.4" stroke="#7fcf86" stroke-width="1" fill="none" stroke-linecap="round" opacity=".7"/>`,
+ cherry:`<circle r="6.6" fill="#c92f1e"/><circle r="5.1" fill="#ec6247"/><g fill="#f6d36b"><ellipse cx="-2.2" cy="-1.5" rx="1.1" ry=".7"/><ellipse cx="2.2" cy="-1.2" rx="1.1" ry=".7"/><ellipse cx="0" cy="2.5" rx="1.1" ry=".7"/></g><circle r="1.2" fill="#f7b29a"/>`,
+ basil:`<path d="M-9 0C-5 -6.4 5 -6.4 9 0C5 6.4 -5 6.4 -9 0Z" fill="#2c7a22"/><path d="M-8 0H8" stroke="#1d5516" stroke-width=".7"/><path d="M-6 -2.6C-3 -4.2 1 -4.2 4 -2.8" stroke="#5aa64a" stroke-width=".9" fill="none" opacity=".7"/>`,
+ tuna:`<path d="M-6 -1L-2 -5L3 -4.6L6.4 -1L4 3.6L-1 4.6L-5 3Z" fill="#c8a385" stroke="#a07a5d" stroke-width=".7"/><path d="M-3 -1.6L1 -2.4M-2 1.4L3 .4" stroke="#e5cdb7" stroke-width=".9" stroke-linecap="round"/>`,
+ egg:`<path d="M-10 -2C-11 -8 -2 -10.5 3 -8.5C9 -7 11.5 -1 9.5 4C7.5 9.5 -2 10.5 -6 7.5C-10 5 -9 2 -10 -2Z" fill="#fbf7ee" stroke="#eadfc9" stroke-width=".8"/><circle r="4.4" fill="#f2ae16"/><circle cx="-1.3" cy="-1.4" r="1.4" fill="#ffd86e"/>`,
+ onionjam:`<path d="M-6 -1C-6 -6 3 -7 6.2 -3C8.2 1 5 6 0 5.6C-4 5.2 -6 3 -6 -1Z" fill="#6a2c12"/><path d="M-3 -3C-1 -4.6 2 -4.5 3.6 -3" stroke="#bd7444" stroke-width="1.1" fill="none" stroke-linecap="round"/>`,
+ garlic:`<path d="M-3.6 4C-5.2 0 -3 -5.2 0 -6.2C3 -5.2 5.2 0 3.6 4C1.6 5.6 -1.6 5.6 -3.6 4Z" fill="#e8bf66" stroke="#a6772a" stroke-width=".8"/><path d="M-1 -3.4C-2 0 -1.6 3 -1 4.2" stroke="#f7e3ae" stroke-width=".9" fill="none"/>`,
+ sweetpot:`<rect x="-4.8" y="-4.8" width="9.6" height="9.6" rx="2.2" fill="#e9772a"/><path d="M-4.8 1.6V2.6Q-4.8 4.8 -2.6 4.8H2.6Q4.8 4.8 4.8 2.6V1" fill="none" stroke="#9a4210" stroke-width="1.5"/><rect x="-2.8" y="-3.2" width="3" height="1.6" rx=".8" fill="#f8a868" opacity=".85"/>`,
+ jalapeno:`<circle r="5.8" fill="#cfe0a0"/><circle r="5.8" fill="none" stroke="#3d8a25" stroke-width="2.3"/><g fill="#f5eec8"><circle cx="-1.7" cy="-.8" r=".95"/><circle cx="1.6" cy="-.4" r=".95"/><circle cx="0" cy="1.9" r=".95"/></g>`,
+ parm:`<g fill="#f0d68a"><rect x="-4.2" y="-.8" width="8.4" height="1.7" rx=".85"/><rect x="-.6" y="1.2" width="5" height="1.4" rx=".7" transform="rotate(38)"/></g>`,
+ goat:`<circle r="6.2" fill="#faf6ec" stroke="#e0d4bb" stroke-width="1"/><path d="M-3 -2.6A4 4 0 0 1 2.6 -3.3" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="1.9" cy="1.9" r="1.8" fill="#d39f52" opacity=".35"/>`
+};
+const SZ={olives:[6,10],mush:[8,8],corn:[6,9],onion:[8.5,7],pepper:[8.5,7],cherry:[7,7],basil:[8.5,6],tuna:[7,8],egg:[11,2],onionjam:[6.5,7],garlic:[5.5,8],sweetpot:[5.6,9],jalapeno:[6,8],mozz:[11,9],parm:[4.5,16],feta:[5,10],goat:[6.5,7]};
+function shape(id,x,y,rot,s,R){let g=G[id];
+ if(id==="mozz")g=`<path d="${blob(0,0,11.5,.2,9,R)}" fill="#fff5d8" stroke="#e6c886" stroke-width="1.2"/><ellipse cx="${F(R()*6-3)}" cy="${F(R()*6-3)}" rx="3.2" ry="2" fill="#d59c4a" opacity=".42"/><ellipse cx="-3" cy="-3.4" rx="3" ry="1.2" fill="#fffdf4" opacity=".8"/>`;
+ if(id==="feta")g=`<path d="${blob(-2,-1,3.4,.3,6,R)}" fill="#fdfcf7" stroke="#d6d0c2" stroke-width=".7"/><path d="${blob(3,2.2,2.6,.3,6,R)}" fill="#fdfcf7" stroke="#d6d0c2" stroke-width=".7"/>`;
+ return`<g transform="translate(${F(x)} ${F(y)}) rotate(${Math.round(rot)}) scale(${F(s*100)/100})">${g||'<circle r="6" fill="#bbb"/>'}</g>`}
+const DEFS='<defs><radialGradient id="cr"><stop offset=".8" stop-color="#efbd76"/><stop offset=".91" stop-color="#d9994c"/><stop offset="1" stop-color="#a1612a"/></radialGradient><radialGradient id="sa" cx=".45" cy=".42" r=".62"><stop offset="0" stop-color="#d94a2c"/><stop offset=".8" stop-color="#b9351c"/><stop offset="1" stop-color="#992914"/></radialGradient><radialGradient id="sw" cx=".45" cy=".42" r=".62"><stop offset="0" stop-color="#fcf6e5"/><stop offset=".84" stop-color="#efe0be"/><stop offset="1" stop-color="#d6bb88"/></radialGradient><filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy=".9" stdDeviation=".8" flood-color="#2a0e04" flood-opacity=".45"/></filter></defs>';
+const BM=new Map();
+function base(sauce,seed){const k=sauce+seed;if(BM.has(k))return BM.get(k);const R=rng(seed);
+ let h=DEFS+`<path d="${blob(100,100,95,.022,32,R)}" fill="url(#cr)"/>`;
+ for(let i=0;i<24;i++){const a=R()*6.2832,r=84.5+R()*9.5;h+=`<path d="${blob(100+r*Math.cos(a),100+r*Math.sin(a),1.3+R()*2.6,.35,6,R)}" fill="#3a1a0a" opacity="${F(.3+R()*.5)}"/>`}
+ for(let i=0;i<12;i++){const a=R()*6.2832,r=86+R()*7,x=F(100+r*Math.cos(a)),y=F(100+r*Math.sin(a));h+=`<ellipse cx="${x}" cy="${y}" rx="${F(2+R()*3)}" ry="1.2" fill="#f9dfaa" opacity=".55" transform="rotate(${Math.round(a*57.3+90)} ${x} ${y})"/>`}
+ const w=sauce==="white";h+=`<path d="${blob(100,100,80.5,.03,26,R)}" fill="url(#${w?"sw":"sa"})" stroke="${w?"#c9ab73":"#86230f"}" stroke-opacity=".55" stroke-width="1.6"/>`;
+ for(let i=0;i<46;i++){const a=R()*6.2832,r=Math.sqrt(R())*75;h+=`<circle cx="${F(100+r*Math.cos(a))}" cy="${F(100+r*Math.sin(a))}" r="${F(.35+R()*.7)}" fill="${i%3?(w?"#e0cb9d":"#8e2612"):(w?"#4a3b2e":"#56662a")}" opacity=".7"/>`}
+ BM.set(k,h);return h}
+function place(id,part,pts,R,lim){const[rad,n0]=SZ[id]||[6,6];const n=part?Math.ceil(n0/2):n0,out=[],gap=rad*.7;
+ for(let k=0;k<n;k++){let best=null,bs=-1e9;
+  for(let c=0;c<18;c++){const a=R()*6.2832,r=Math.sqrt(R())*(lim-rad);let x=100+r*Math.cos(a);const y=100+r*Math.sin(a);
+   if(part==="L"&&x>100-gap)x=200-x;if(part==="R"&&x<100+gap)x=200-x;
+   if(part==="L"&&x>100-gap||part==="R"&&x<100+gap)continue;
+   let m=1e9;for(const p of pts){const d=Math.hypot(p[0]-x,p[1]-y)-p[2]-rad;if(d<m)m=d}
+   if(m>bs){bs=m;best=[x,y,rad]}}
+  if(best){pts.push(best);out.push(best)}}
+ return out}
+function pizza(s,seed){seed=seed||7;const P=s.parts||{};let h=base(s.sauce,seed),ch="",tp="";const cp=[],tt=[];
+ C.forEach(([id])=>{if(!s.cheese.includes(id))return;const R=rng(hs(id)+seed);place(id,P[id],id==="mozz"||id==="parm"?[]:cp,R,id==="mozz"?79:75).forEach(([x,y])=>ch+=shape(id,x,y,R()*360,.9+R()*.25,R))});
+ T.forEach(([id])=>{if(!s.tops.includes(id))return;const R=rng(hs(id)*3+seed);place(id,P[id],tt,R,75).forEach(([x,y])=>tp+=shape(id,x,y,R()*360,.88+R()*.24,R))});
+ const half=[...s.tops,...s.cheese].some(id=>P[id]);
+ return h+ch+`<g filter="url(#sh)">${tp}</g>`+(half?'<path d="M100 22V178" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 4"/>':"")}
+const icon=id=>{const R=rng(hs(id)),big=(SZ[id]||[6])[0]>=10;return`<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" style="fill:var(--line)"/>${big?shape(id,27,27,R()*40,1.7,R):[[19,21],[35,22],[27,36]].map(([x,y])=>shape(id,x,y,R()*360,1.3,R)).join("")}</svg>`};
+const HALF=p=>`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="${p==="A"?"currentColor":"none"}" stroke="currentColor" stroke-width="1.6"/>${p==="A"?"":`<path d="M10 2.5A7.5 7.5 0 0 ${p==="L"?0:1} 10 17.5Z" fill="currentColor"/>`}</svg>`;
+const tile=(g,id,on)=>`<div class="tw" data-id="${id}"><label class="tile"><input type="checkbox" name="${g}" value="${id}"${on?" checked":""}><span class="ck">${CK}</span>${icon(id)}<span class="nm" data-id="${id}"></span></label><div class="part" role="group" data-id="${id}">${["L","A","R"].map(p=>`<button type="button" data-p="${p}">${HALF(p)}<span></span></button>`).join("")}</div></div>`;
 $("tops").innerHTML=T.map(t=>tile("t",t[0])).join("");
 $("sauces").innerHTML=SA.map(([id,,,c],i)=>`<label class="tile"><input type="radio" name="s" value="${id}"${i===0?" checked":""}><span class="ck">${CK}</span><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="#e2ad66"/><circle cx="27" cy="27" r="19" fill="${c}"/></svg><span class="nm" data-id="${id}"></span></label>`).join("");
 $("chs").innerHTML=C.map((c,i)=>tile("c",c[0],i===0)).join("");
 
 
 const pick=g=>[...document.querySelectorAll(`input[name=${g}]:checked`)].map(i=>i.value);
-const state=()=>({sauce:(document.querySelector("input[name=s]:checked")||{}).value||"tomato",name:$("name").value.trim(),tops:pick("t"),cheese:pick("c"),other:$("other").value.trim()});
+let P={};
+const state=()=>{const tops=pick("t"),cheese=pick("c"),parts={};[...tops,...cheese].forEach(id=>{if(P[id])parts[id]=P[id]});return{parts,sauce:(document.querySelector("input[name=s]:checked")||{}).value||"tomato",name:$("name").value.trim(),tops,cheese,other:$("other").value.trim()}};
 
-function refresh(){const s=state(),t=S[L];const p=pizza(s);$("pie").innerHTML=p;$("mini").innerHTML=p;
+function syncParts(){document.querySelectorAll(".tw").forEach(w=>{const i=w.querySelector("input");w.classList.toggle("on",i.checked);const v=P[w.dataset.id]||"A";w.querySelectorAll(".part button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===v))})}
+function refresh(){syncParts();const s=state(),t=S[L];const p=pizza(s);$("pie").innerHTML=p;$("mini").innerHTML=p;
  const n=s.tops.length+s.cheese.length;
  $("who").textContent=s.name?`${t.pz} ${s.name}`:t.yours;$("mwho").textContent=$("who").textContent;
  $("cnt").textContent=n?t.n(n):t.n0;$("mcnt").textContent=$("cnt").textContent;
@@ -209,6 +245,7 @@ function setLang(l){L=l==="sv"?"sv":"he";const t=S[L];const r=document.documentE
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
  document.querySelectorAll(".tile .nm").forEach(e=>e.textContent=nm(e.dataset.id));
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+ document.querySelectorAll(".part button").forEach(b=>{const p=b.dataset.p;b.querySelector("span").textContent=t["p"+p];b.setAttribute("aria-label",t["p"+p+"a"]+": "+nm(b.parentNode.dataset.id))});
  $("name").placeholder=t.namePh;$("other").placeholder=t.otherPh;$("pie").setAttribute("aria-label",t.yours);
  $("save").textContent=t.save;$("save2").textContent=t.save;$("totalL").textContent=t.total;
  $("msg").textContent="";try{localStorage.setItem("pzL",L)}catch(e){}
@@ -217,26 +254,28 @@ function setLang(l){L=l==="sv"?"sv":"he";const t=S[L];const r=document.documentE
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.l)});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="sv"||h==="he")setLang(h)});
 
-try{const o=JSON.parse(localStorage.getItem("pz")||"null");if(o){$("name").value=o.name||"";$("other").value=o.other||"";document.querySelectorAll("input[type=checkbox]").forEach(i=>i.checked=[...(o.tops||[]),...(o.cheese||[])].includes(i.value));document.querySelectorAll("input[name=s]").forEach(i=>i.checked=i.value===(o.sauce||"tomato"))}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem("pz")||"null");if(o){$("name").value=o.name||"";$("other").value=o.other||"";document.querySelectorAll("input[type=checkbox]").forEach(i=>i.checked=[...(o.tops||[]),...(o.cheese||[])].includes(i.value));document.querySelectorAll("input[name=s]").forEach(i=>i.checked=i.value===(o.sauce||"tomato"));if(o.parts&&typeof o.parts==="object")Object.entries(o.parts).forEach(([k,v])=>{if(v==="L"||v==="R")P[k]=v})}}catch(e){}
+$("f").addEventListener("click",e=>{const b=e.target.closest(".part button");if(!b)return;const id=b.parentNode.dataset.id;if(b.dataset.p==="A")delete P[id];else P[id]=b.dataset.p;refresh()});
 $("f").addEventListener("input",refresh);
 
 let docs=null,busy=false,loadErr=false;
-async function load(){try{const r=await fetch(SB+"?select=name,sauce,tops,cheese,other,created_at&order=created_at.asc&limit=500",{headers:{apikey:KEY}});if(!r.ok)throw 0;const rows=await r.json();
+async function load(){try{const r=await fetch(SB+"?select=name,sauce,tops,cheese,other,parts,created_at&order=created_at.asc&limit=500",{headers:{apikey:KEY}});if(!r.ok)throw 0;const rows=await r.json();
  const m=new Map();rows.forEach(d=>m.set(String(d.name).trim().toLowerCase(),d));docs=[...m.values()];loadErr=false}catch(e){loadErr=true}renderSum()}
 function renderSum(){const t=S[L];
  if(!docs){$("total").textContent="";$("counts").innerHTML=loadErr?`<p class="empty">${esc(t.load)}</p>`:"";$("ppl").innerHTML="";return}
- const cnt={};docs.forEach(d=>[d.sauce||"tomato",...(d.tops||[]),...(d.cheese||[])].forEach(id=>cnt[id]=(cnt[id]||0)+1));
+ const cnt={},wh={},hf={};docs.forEach(d=>{const pr=d.parts||{};[d.sauce||"tomato",...(d.tops||[]),...(d.cheese||[])].forEach(id=>{const h=pr[id]==="L"||pr[id]==="R";cnt[id]=(cnt[id]||0)+(h?.5:1);if(h)hf[id]=(hf[id]||0)+1;else wh[id]=(wh[id]||0)+1})});
+ const fm=v=>{const w=Math.floor(v),r=v-w;return(w||!r?String(w):"")+(r?"½":"")};
  const rows=ALLS.filter(x=>cnt[x[0]]).sort((a,b)=>cnt[b[0]]-cnt[a[0]]);const max=Math.max(1,...Object.values(cnt));
  $("total").textContent=docs.length;
- $("counts").innerHTML=rows.length?rows.map(([id])=>`<div class="row"><span>${esc(nm(id))}</span><div class="bar"><b style="width:${cnt[id]/max*100}%"></b></div><span class="n">${cnt[id]}</span></div>`).join(""):`<p class="empty">${esc(t.empty)}</p>`;
+ $("counts").innerHTML=rows.length?rows.map(([id])=>`<div class="row"><span>${esc(nm(id))}${hf[id]?`<span class="sub">${wh[id]||0} ${esc(t.wN)} · ${hf[id]} ${esc(t.hN)}</span>`:""}</span><div class="bar"><b style="width:${cnt[id]/max*100}%"></b></div><span class="n">${fm(cnt[id])}</span></div>`).join(""):`<p class="empty">${esc(t.empty)}</p>`;
  const ex=docs.filter(d=>d.other);if(ex.length)$("counts").innerHTML+=`<h3 class="exh">${esc(t.exH)}</h3><ul class="ex">${ex.map(d=>`<li><strong>${esc(d.name||"?")}:</strong> ${esc(d.other)}</li>`).join("")}</ul>`;
- $("ppl").innerHTML=docs.map(d=>{const s={sauce:d.sauce||"tomato",tops:(d.tops||[]).filter(x=>T.some(y=>y[0]===x)),cheese:(d.cheese||[]).filter(x=>C.some(y=>y[0]===x))};const items=[s.sauce,...s.tops,...s.cheese].map(nm).join(", ");
-  return `<li><svg viewBox="0 0 200 200" aria-hidden="true">${pizza(s)}</svg><div class="t"><strong>${esc(d.name||"?")}</strong><span>${esc(items)}${d.other?` · ${esc(t.more)}: ${esc(d.other)}`:""}</span></div></li>`}).join("");
+ $("ppl").innerHTML=docs.map(d=>{const pr=d.parts||{};const s={parts:pr,sauce:d.sauce||"tomato",tops:(d.tops||[]).filter(x=>T.some(y=>y[0]===x)),cheese:(d.cheese||[]).filter(x=>C.some(y=>y[0]===x))};const items=[s.sauce,...s.tops,...s.cheese].map(id=>nm(id)+(pr[id]==="L"?` (${t.hL})`:pr[id]==="R"?` (${t.hR})`:"")).join(", ");
+  return `<li><svg viewBox="0 0 200 200" aria-hidden="true">${pizza(s,hs(d.name)%997+1)}</svg><div class="t"><strong>${esc(d.name||"?")}</strong><span>${esc(items)}${d.other?` · ${esc(t.more)}: ${esc(d.other)}`:""}</span></div></li>`}).join("");
 }
 async function send(e){e&&e.preventDefault();const t=S[L];const s=state();
  if(!s.name){$("msg").textContent=t.need;$("name").focus();$("name").scrollIntoView({block:"center"});return}
  if(busy)return;busy=true;$("msg").textContent=t.saving;
- try{const r=await fetch(SB,{method:"POST",headers:{...HD,Prefer:"return=minimal"},body:JSON.stringify({sauce:s.sauce,name:s.name.slice(0,40),tops:s.tops,cheese:s.cheese,other:s.other.slice(0,200)})});if(!r.ok)throw 0;
+ try{const r=await fetch(SB,{method:"POST",headers:{...HD,Prefer:"return=minimal"},body:JSON.stringify({parts:s.parts,sauce:s.sauce,name:s.name.slice(0,40),tops:s.tops,cheese:s.cheese,other:s.other.slice(0,200)})});if(!r.ok)throw 0;
   $("msg").textContent=t.saved;load();if(innerWidth<=820)$("msg").scrollIntoView({block:"center"})}
  catch(err){$("msg").textContent=t.saveFail}finally{busy=false}}
 $("f").addEventListener("submit",send);$("save2").addEventListener("click",send);
