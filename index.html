@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ערב פיצה: מרכיבים פיצה</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131010);--ink:light-dark(#1d1613,#f5ece4);--mut:light-dark(#6f5e55,#bfaea3);--red:#c0331f;--red2:light-dark(#a82a18,#7d1d10);--gold:#f2a516;--card:light-dark(#ffffff,#1e1916);--soft:light-dark(#fbf4ec,#1a1513);--line:light-dark(#eadccf,#3a2f29);--coal:#1c1714;--wa:#1d9a52}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.w{max-width:1180px;margin:0 auto;padding-inline:20px}
+nav{background:var(--red2);color:#fff}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px Rubik,Heebo,sans-serif}
+.brand svg{width:30px;height:30px}
+.lang{display:flex;background:rgba(0,0,0,.22);border-radius:999px;padding:4px}
+.lang button{font:600 14px Heebo,sans-serif;color:#fff;background:none;border:0;border-radius:999px;min-height:36px;min-width:44px;padding:0 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--red2)}
+.hero{background:var(--red);color:#fff;padding:44px 0 64px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+h1{font:800 clamp(36px,6.4vw,60px)/1.04 Rubik,Heebo,sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,2.2vw,20px);margin:0 0 26px;max-width:32em;opacity:.95}
+.steps{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:999px;padding:8px 16px 8px 10px;font-weight:500}
+html[dir=ltr] .steps li{padding:8px 10px 8px 16px}
+.steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--coal);font:700 14px Rubik,sans-serif}
+.oven{background:radial-gradient(circle at 50% 58%,#5b2a14 0,#2a1a12 52%,var(--coal) 76%);border-radius:28px;padding:26px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);text-align:center;position:sticky;top:16px}
+.oven svg.big{width:min(100%,400px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.who{font:700 20px Rubik,Heebo,sans-serif;color:#fff;min-height:1.5em;margin-top:10px}
+.cnt{color:#e9cdb9;font-size:15px;min-height:1.4em}
+main{position:relative;margin-top:-34px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 50px -30px rgba(60,20,10,.35)}
+.grp+.grp{margin-top:30px}
+h2{font:700 22px/1.2 Rubik,Heebo,sans-serif;margin:0 0 4px}
+.hint{color:var(--mut);margin:0 0 14px;font-size:15px}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink)}
+input[type=text]:focus,textarea:focus{border-color:var(--red);background:var(--card)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px 14px;border:1.5px solid var(--line);border-radius:18px;background:var(--soft);cursor:pointer;text-align:center;font-weight:500;line-height:1.25;transition:transform .15s,border-color .15s,background .15s;user-select:none}
+.tile:hover{transform:translateY(-2px);border-color:#d9b9a4}
+.tile input{position:absolute;opacity:0;width:1px;height:1px}
+.tile svg{width:54px;height:54px}
+.tile .ck{position:absolute;top:10px;inset-inline-end:10px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center}
+.tile .ck svg{width:14px;height:14px;opacity:0}
+.tile:has(input:checked){border-color:var(--red);background:light-dark(#fff1ec,#2b1a15);box-shadow:0 0 0 1px var(--red)}
+.tile:has(input:checked) .ck{background:var(--red);border-color:var(--red)}
+.tile:has(input:checked) .ck svg{opacity:1}
+.tile:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.btn{font:700 17px Heebo,sans-serif;min-height:54px;padding:0 24px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn[hidden]{display:none}
+.msg{color:var(--mut);min-height:1.5em;margin-top:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.sum{background:var(--coal);color:#f5ece4;margin-top:64px;padding:56px 0 64px}
+.sum h2{font-size:clamp(26px,4vw,34px);color:#fff;margin-bottom:6px}
+.sum .hint{color:#bba79b}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.big-n{font:800 56px/1 Rubik,sans-serif;color:var(--gold)}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.4em;gap:12px;align-items:center;margin:10px 0}
+.bar{height:26px;border-radius:8px;background:#2f2722;overflow:hidden}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--red),#e0562d);border-radius:8px}
+html[dir=rtl] .bar b{background:linear-gradient(270deg,var(--red),#e0562d)}
+.row .n{font:700 18px Rubik,sans-serif;text-align:center;color:#fff}
+.ppl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ppl li{background:#26201c;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.ppl li svg{width:46px;height:46px;flex:none}
+.ppl li .t{flex:1}
+.ppl li strong{display:block;color:#fff}
+.ppl li span{color:#cdbcb0;font-size:15px}
+.ppl button{font:500 14px Heebo,sans-serif;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #4a3d35;background:none;color:#e9d9cd;cursor:pointer}
+.empty{color:#bba79b}
+details{margin-top:30px;border-top:1px solid #3a2f29;padding-top:16px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:#fff}
+details textarea{background:#26201c;border-color:#3a2f29;color:#f5ece4}
+details .msg,details .hint{color:#bba79b}
+footer{background:var(--coal);color:#8f7d71;font-size:14px;padding:0 0 28px;text-align:center}
+.mbar{display:none}
+@media(max-width:820px){
+ .hero{padding:28px 0 56px}
+ .hero .w{grid-template-columns:minmax(0,1fr);gap:24px}
+ .oven{position:static;padding:18px}
+ .oven svg.big{width:min(100%,280px)}
+ .sgrid{grid-template-columns:minmax(0,1fr)}
+ .acts .pri{display:none}
+ .mbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:5;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(0,0,0,.4)}
+ .mbar svg.mini{width:44px;height:44px;flex:none}
+ .mbar .t{flex:1;font-size:14px;line-height:1.3}
+ .mbar .t strong{display:block;font-size:15px}
+ .mbar .btn{min-height:48px;padding:0 16px;font-size:16px}
+ body{padding-bottom:84px}
+}
+@media(max-width:420px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2em}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f2a516"/><circle cx="20" cy="20" r="13.5" fill="#fff"/><circle cx="20" cy="20" r="11" fill="#c0331f"/><circle cx="16" cy="16" r="2.6" fill="#fff4d6"/><circle cx="24" cy="22" r="2.6" fill="#fff4d6"/><circle cx="17" cy="25" r="2" fill="#2e9c4a"/></svg><span data-t="brand"></span></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="he">עברית</button><button type="button" data-l="sv">Svenska</button></div>
+</div></nav>
+
+<section class="hero"><div class="w">
+  <div>
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <ul class="steps"><li><b>1</b><span data-t="s1"></span></li><li><b>2</b><span data-t="s2"></span></li><li><b>3</b><span data-t="s3"></span></li></ul>
+  </div>
+  <div class="oven"><svg class="big" id="pie" viewBox="0 0 200 200" role="img"></svg><div class="who" id="who"></div><div class="cnt" id="cnt"></div></div>
+</div></section>
+
+<main><div class="w">
+  <form class="panel" id="f">
+    <div class="grp">
+      <h2><label for="name" data-t="nameL"></label></h2>
+      <p class="hint" data-t="nameH"></p>
+      <input type="text" id="name" autocomplete="given-name">
+    </div>
+    <div class="grp"><h2 data-t="topsH"></h2><p class="hint" data-t="topsS"></p><div class="tiles" id="tops"></div></div>
+    <div class="grp"><h2 data-t="chH"></h2><p class="hint" data-t="chS"></p><div class="tiles" id="chs"></div></div>
+    <div class="grp"><h2><label for="other" data-t="otherL"></label></h2><input type="text" id="other"></div>
+    <div class="acts">
+      <button type="submit" class="btn pri" id="save"></button>
+    </div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+  </form>
+</div></main>
+
+<section class="sum" id="sumsec"><div class="w">
+  <h2 data-t="sumH"></h2>
+  <p class="hint" data-t="sumS"></p>
+  <div class="sgrid">
+    <div><div class="big-n" id="total"></div><div class="hint" id="totalL"></div><div id="counts"></div></div>
+    <ul class="ppl" id="ppl"></ul>
+  </div>
+</div></section>
+<footer id="foot"><div class="w" data-t="foot"></div></footer>
+
+<div class="mbar" id="mbar"><svg class="mini" id="mini" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="t"><strong id="mwho"></strong><span id="mcnt"></span></div><button type="button" class="btn pri" id="save2"></button></div>
+
+<script>
+{
+const SB="https://wqmtgzbejporrsmqrctb.supabase.co/rest/v1/orders",KEY="sb_publishable_glefU5-P2Y1IJzgv_t7nFA_PE874eop";
+const HD={apikey:KEY,"Content-Type":"application/json"};
+const T=[["olives","זיתים","Oliver","#2a2a2a"],["mush","פטריות","Svamp","#c4a385"],["corn","תירס","Majs","#f2c230"],["onion","בצל סגול","Rödlök","#9a3f86"],["pepper","פלפל","Paprika","#2e9c4a"],["cherry","עגבניות שרי","Körsbärstomater","#e0392c"],["basil","בזיליקום טרי","Färsk basilika","#3f8f2f"],["tuna","טונה","Tonfisk","#cfae95"],["egg","ביצה","Ägg","#f6c935"]];
+const C=[["mozz","מוצרלה","Mozzarella","#fff4d6"],["parm","פרמזן","Parmesan","#efd98e"],["feta","בולגרית או פטה","Fetaost","#ffffff"]];
+const ALL=[...T,...C];
+const S={
+he:{brand:"ערב פיצה",title:"ערב פיצה בטאבון",lead:"כל אחד מרכיב את הפיצה שלו. בוחרים תוספות, שולחים, וככה נדע בדיוק מה לקנות.",s1:"כותבים שם",s2:"בוחרים תוספות",s3:"שולחים",nameL:"השם שלך",nameH:"כדי שנדע של מי הפיצה.",namePh:"למשל: דנה",topsH:"תוספות",topsS:"בחרו כמה שבא לכם.",chH:"גבינות",chS:"מוצרלה כבר מסומנת. אפשר לשנות.",otherL:"משהו אחר?",otherPh:"תוספת שלא ברשימה, או הערה",save:"שליחת הפיצה",need:"כתבו קודם את השם שלכם",saving:"שולח...",saved:"הפיצה שלך נשמרה. רוצים לשנות? משנים ושולחים שוב.",saveFail:"השליחה לא הצליחה. נסו שוב בעוד רגע.",pz:"הפיצה של",none:"בלי תוספות",more:"עוד",yours:"הפיצה שלך",n0:"עוד לא נבחרו תוספות",n:k=>k===1?"תוספת אחת":`${k} תוספות`,sumH:"מה כולם ביקשו",sumS:"מתעדכן לבד. אם מישהו שלח פעמיים, נספרת השליחה האחרונה שלו.",total:"פיצות עד עכשיו",empty:"עוד אף אחד לא שלח.",load:"הסיכום לא נטען כרגע.",foot:"נתראה ליד הטאבון"},
+sv:{brand:"Pizzakväll",title:"Pizzakväll vid vedugnen",lead:"Alla bygger sin egen pizza. Välj pålägg, skicka, så vet vi exakt vad vi ska handla.",s1:"Skriv ditt namn",s2:"Välj pålägg",s3:"Skicka",nameL:"Ditt namn",nameH:"Så vi vet vems pizza det är.",namePh:"t.ex. Anna",topsH:"Pålägg",topsS:"Välj så många du vill.",chH:"Ostar",chS:"Mozzarella är redan vald. Du kan ändra.",otherL:"Något annat?",otherPh:"Pålägg som saknas, eller en kommentar",save:"Skicka min pizza",need:"Skriv ditt namn först",saving:"Skickar...",saved:"Din pizza är sparad. Vill du ändra? Ändra och skicka igen.",saveFail:"Det gick inte att skicka. Försök igen om en stund.",pz:"Pizza för",none:"Utan pålägg",more:"Övrigt",yours:"Din pizza",n0:"Inga pålägg valda än",n:k=>k===1?"1 pålägg":`${k} pålägg`,sumH:"Vad alla har valt",sumS:"Uppdateras automatiskt. Skickar någon två gånger räknas den senaste.",total:"pizzor hittills",empty:"Ingen har skickat än.",load:"Sammanställningen kunde inte laddas just nu.",foot:"Vi ses vid vedugnen"}};
+let L="he";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nm=id=>{const x=ALL.find(a=>a[0]===id);return x?(L==="sv"?x[2]:x[1]):id};
+const CK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function shape(id,x,y,k,s){s=s||1;const c=(ALL.find(a=>a[0]===id)||[])[3];const f=v=>(v*s).toFixed(1);
+ switch(id){
+  case"olives":return`<circle cx="${x}" cy="${y}" r="${f(5)}" fill="none" stroke="${c}" stroke-width="${f(3.2)}"/>`;
+  case"basil":return`<ellipse cx="${x}" cy="${y}" rx="${f(8)}" ry="${f(4.2)}" fill="${c}" transform="rotate(${k*53} ${x} ${y})"/><path d="M${(x-7*s).toFixed(1)} ${y} h${f(14)}" stroke="#2c6b20" stroke-width="${f(.8)}" transform="rotate(${k*53} ${x} ${y})"/>`;
+  case"pep":return`<circle cx="${x}" cy="${y}" r="${f(9)}" fill="${c}"/><circle cx="${(x-3*s).toFixed(1)}" cy="${(y-2*s).toFixed(1)}" r="${f(1.6)}" fill="#e7b9a6"/><circle cx="${(x+3*s).toFixed(1)}" cy="${(y+3*s).toFixed(1)}" r="${f(1.3)}" fill="#e7b9a6"/>`;
+  case"corn":return`<circle cx="${x}" cy="${y}" r="${f(3.4)}" fill="${c}"/><circle cx="${(x+6*s).toFixed(1)}" cy="${(y+3*s).toFixed(1)}" r="${f(3.4)}" fill="${c}"/><circle cx="${(x+1*s).toFixed(1)}" cy="${(y+7*s).toFixed(1)}" r="${f(3.4)}" fill="${c}"/>`;
+  case"onion":return`<path d="M${x} ${y} q${f(7)} ${f(-9)} ${f(14)} 0" fill="none" stroke="${c}" stroke-width="${f(3)}" stroke-linecap="round" transform="rotate(${k*41} ${x} ${y})"/>`;
+  case"pepper":return`<path d="M${x} ${y} q${f(6)} ${f(-7)} ${f(13)} ${f(-1)}" fill="none" stroke="${c}" stroke-width="${f(4)}" stroke-linecap="round" transform="rotate(${k*67} ${x} ${y})"/>`;
+  case"cherry":return`<circle cx="${x}" cy="${y}" r="${f(6.5)}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${f(3.6)}" fill="#f6a08f"/>`;
+  case"mush":return`<path d="M${(x-7*s).toFixed(1)} ${y} a${f(7)} ${f(6)} 0 0 1 ${f(14)} 0z" fill="${c}"/><rect x="${(x-2.2*s).toFixed(1)}" y="${y}" width="${f(4.4)}" height="${f(6)}" rx="${f(1.5)}" fill="#e9d6c2"/>`;
+  case"tuna":return`<path d="M${x} ${y} l${f(5)} ${f(-4)} l${f(6)} ${f(2)} l${f(-2)} ${f(6)} l${f(-7)} ${f(1)}z" fill="${c}"/>`;
+  case"egg":return`<ellipse cx="${x}" cy="${y}" rx="${f(9)}" ry="${f(7.5)}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${f(3.8)}" fill="${c}"/>`;
+  default:return`<circle cx="${x}" cy="${y}" r="${f(11)}" fill="${c}" opacity=".95"/>`}}
+
+const DEFS='<defs><radialGradient id="cr" cx="50%" cy="45%" r="55%"><stop offset="70%" stop-color="#e9b56a"/><stop offset="100%" stop-color="#b9772f"/></radialGradient><radialGradient id="sa" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d4492f"/><stop offset="100%" stop-color="#a9311c"/></radialGradient></defs>';
+const CHAR=[[30,62],[160,48],[178,120],[120,182],[44,150],[96,12],[188,84],[12,104]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${4+i%3}" ry="2.5" fill="#5a2d12" opacity=".55" transform="rotate(${i*40} ${x} ${y})"/>`).join("");
+function pizza(s){
+ let h=DEFS+`<circle cx="100" cy="100" r="96" fill="url(#cr)"/>${CHAR}<circle cx="100" cy="100" r="82" fill="url(#sa)"/>`;
+ s.cheese.forEach((id,ci)=>{for(let k=0;k<10;k++){const a=k*0.66+ci*2.1,r=10+((k*29+ci*41)%60);h+=shape(id,+(100+r*Math.cos(a)).toFixed(1),+(100+r*Math.sin(a)).toFixed(1),k,id==="mozz"?1.15:.85)}});
+ s.tops.forEach(id=>{const i=T.findIndex(t=>t[0]===id);for(let k=0;k<7;k++){const a=k*2.39+i*0.83,r=12+((k*37+i*53)%60);h+=shape(id,+(100+r*Math.cos(a)).toFixed(1),+(100+r*Math.sin(a)).toFixed(1),k)}});
+ return h}
+const icon=id=>`<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" style="fill:var(--line)"/>${[[19,22],[33,20],[26,35]].map(([x,y],k)=>shape(id,x,y,k,.95)).join("")}</svg>`;
+const tile=(g,id,on)=>`<label class="tile"><input type="checkbox" name="${g}" value="${id}"${on?" checked":""}><span class="ck">${CK}</span>${icon(id)}<span class="nm" data-id="${id}"></span></label>`;
+$("tops").innerHTML=T.map(t=>tile("t",t[0])).join("");
+$("chs").innerHTML=C.map((c,i)=>tile("c",c[0],i===0)).join("");
+
+
+const pick=g=>[...document.querySelectorAll(`input[name=${g}]:checked`)].map(i=>i.value);
+const state=()=>({name:$("name").value.trim(),tops:pick("t"),cheese:pick("c"),other:$("other").value.trim()});
+
+function refresh(){const s=state(),t=S[L];const p=pizza(s);$("pie").innerHTML=p;$("mini").innerHTML=p;
+ const n=s.tops.length+s.cheese.length;
+ $("who").textContent=s.name?`${t.pz} ${s.name}`:t.yours;$("mwho").textContent=$("who").textContent;
+ $("cnt").textContent=n?t.n(n):t.n0;$("mcnt").textContent=$("cnt").textContent;
+ try{localStorage.setItem("pz",JSON.stringify(s))}catch(e){}}
+
+function setLang(l){L=l==="sv"?"sv":"he";const t=S[L];const r=document.documentElement;r.lang=L;r.dir=L==="sv"?"ltr":"rtl";
+ document.title=L==="sv"?"Pizzakväll: bygg din pizza":"ערב פיצה: מרכיבים פיצה";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ document.querySelectorAll(".tile .nm").forEach(e=>e.textContent=nm(e.dataset.id));
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+ $("name").placeholder=t.namePh;$("other").placeholder=t.otherPh;$("pie").setAttribute("aria-label",t.yours);
+ $("save").textContent=t.save;$("save2").textContent=t.save;$("totalL").textContent=t.total;
+ $("msg").textContent="";try{localStorage.setItem("pzL",L)}catch(e){}
+ if(location.hash!=="#"+L)history.replaceState(null,"","#"+L);
+ refresh();renderSum()}
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.l)});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="sv"||h==="he")setLang(h)});
+
+try{const o=JSON.parse(localStorage.getItem("pz")||"null");if(o){$("name").value=o.name||"";$("other").value=o.other||"";document.querySelectorAll("input[type=checkbox]").forEach(i=>i.checked=[...(o.tops||[]),...(o.cheese||[])].includes(i.value))}}catch(e){}
+$("f").addEventListener("input",refresh);
+
+let docs=null,busy=false,loadErr=false;
+async function load(){try{const r=await fetch(SB+"?select=name,tops,cheese,other,created_at&order=created_at.asc&limit=500",{headers:{apikey:KEY}});if(!r.ok)throw 0;const rows=await r.json();
+ const m=new Map();rows.forEach(d=>m.set(String(d.name).trim().toLowerCase(),d));docs=[...m.values()];loadErr=false}catch(e){loadErr=true}renderSum()}
+function renderSum(){const t=S[L];
+ if(!docs){$("total").textContent="";$("counts").innerHTML=loadErr?`<p class="empty">${esc(t.load)}</p>`:"";$("ppl").innerHTML="";return}
+ const cnt={};docs.forEach(d=>[...(d.tops||[]),...(d.cheese||[])].forEach(id=>cnt[id]=(cnt[id]||0)+1));
+ const rows=ALL.filter(x=>cnt[x[0]]).sort((a,b)=>cnt[b[0]]-cnt[a[0]]);const max=Math.max(1,...Object.values(cnt));
+ $("total").textContent=docs.length;
+ $("counts").innerHTML=rows.length?rows.map(([id])=>`<div class="row"><span>${esc(nm(id))}</span><div class="bar"><b style="width:${cnt[id]/max*100}%"></b></div><span class="n">${cnt[id]}</span></div>`).join(""):`<p class="empty">${esc(t.empty)}</p>`;
+ $("ppl").innerHTML=docs.map(d=>{const s={tops:(d.tops||[]).filter(x=>T.some(y=>y[0]===x)),cheese:(d.cheese||[]).filter(x=>C.some(y=>y[0]===x))};const items=[...s.tops,...s.cheese].map(nm).join(", ")||t.none;
+  return `<li><svg viewBox="0 0 200 200" aria-hidden="true">${pizza(s)}</svg><div class="t"><strong>${esc(d.name||"?")}</strong><span>${esc(items)}${d.other?` · ${esc(t.more)}: ${esc(d.other)}`:""}</span></div></li>`}).join("");
+}
+async function send(e){e&&e.preventDefault();const t=S[L];const s=state();
+ if(!s.name){$("msg").textContent=t.need;$("name").focus();$("name").scrollIntoView({block:"center"});return}
+ if(busy)return;busy=true;$("msg").textContent=t.saving;
+ try{const r=await fetch(SB,{method:"POST",headers:{...HD,Prefer:"return=minimal"},body:JSON.stringify({name:s.name.slice(0,40),tops:s.tops,cheese:s.cheese,other:s.other.slice(0,200)})});if(!r.ok)throw 0;
+  $("msg").textContent=t.saved;load();if(innerWidth<=820)$("msg").scrollIntoView({block:"center"})}
+ catch(err){$("msg").textContent=t.saveFail}finally{busy=false}}
+$("f").addEventListener("submit",send);$("save2").addEventListener("click",send);
+
+let start="he";try{start=localStorage.getItem("pzL")||(navigator.language||"").slice(0,2)}catch(e){}
+const h0=location.hash.slice(1);if(h0==="sv"||h0==="he")start=h0;
+setLang(start);load();setInterval(()=>{if(!document.hidden)load()},8000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
